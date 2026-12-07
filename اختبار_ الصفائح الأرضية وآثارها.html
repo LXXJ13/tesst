@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار: الصفائح الأرضية وآثارها</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1d1b18;--card:#fff;--mut:#6b665e;--ac:#2f6f5e;--ok:#1e7a46;--okb:#e3f4ea;--bad:#b3261e;--badb:#fbe7e5;--bd:#ddd8cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17160f;--fg:#efece4;--card:#211f17;--mut:#a39d90;--ac:#6fc2a9;--ok:#6fd49a;--okb:#16301f;--bad:#ff8a80;--badb:#3a1c19;--bd:#3a372c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17160f;--fg:#efece4;--card:#211f17;--mut:#a39d90;--ac:#6fc2a9;--ok:#6fd49a;--okb:#16301f;--bad:#ff8a80;--badb:#3a1c19;--bd:#3a372c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:8px 0 2px;color:var(--ac)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:14px 0}
+.q h2{font-size:17px;margin:0 0 10px}
+.box{border:1px dashed var(--ac);border-radius:10px;padding:8px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
+.box span{background:var(--bg);border-radius:8px;padding:2px 9px;font-size:14px;color:var(--ac);font-weight:600}
+.it{padding:10px 0;border-top:1px solid var(--bd)}
+.it:first-of-type{border-top:0}
+.t{margin:0 0 8px;font-size:15px}
+.n{color:var(--mut);font-weight:700;margin-inline-start:4px}
+.cs{display:flex;flex-wrap:wrap;gap:8px}
+.c{font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}
+.c.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+select,textarea{width:100%;font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)}
+textarea{min-height:70px}
+.it.ok{background:var(--okb);border-radius:10px;padding-inline:8px}
+.it.bad{background:var(--badb);border-radius:10px;padding-inline:8px}
+.fb{font-size:13px;margin-top:6px;font-weight:600}
+.ok .fb{color:var(--ok)}.bad .fb{color:var(--bad)}
+.ans{background:var(--okb);color:var(--ok);border-radius:10px;padding:8px;margin-top:8px;font-size:14px}
+.go{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;padding:13px;border:0;border-radius:12px;background:var(--ac);color:var(--bg);cursor:pointer;margin-top:10px}
+.go.s{background:var(--card);color:var(--ac);border:1px solid var(--ac)}
+#res{display:none;background:var(--card);border:2px solid var(--ac);border-radius:16px;padding:18px;text-align:center;margin:12px 0}
+#res .big{font-size:42px;font-weight:800;color:var(--ac);line-height:1.2}
+#res p{margin:4px 0}
+svg{width:100%;height:auto;display:block;margin:0 auto 6px;max-width:420px}
+.mk{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
+</style>
+</head>
+<body>
+<main>
+<h1>اختبار: الصفائح الأرضية وآثارها</h1>
+<p class="sub">علوم الأرض والفضاء · ثالث ثانوي مسارات · الفصل الخامس</p>
+<div id="res"></div>
+<div id="qs"></div>
+<button class="go" id="sub">تصحيح الاختبار</button>
+</main>
+<script>
+const bx=['بانجيا','الطرح','الدفع','سحب الصفيحة','تساوي العمر','الصفيحة الأرضية','الانجراف القاري','جهاز قياس المغناطيسية','الانقلاب المغناطيسي','المغناطيسية القديمة'];
+const TF=['صح','خطأ'];
+const tm=['الحدود المتباعدة','الحدود التحويلية','الحدود المتقاربة','ظهر المحيط','حفرة الانهدام','توسع قاع المحيط','أخدود بحري'];
+const lb=['قارة','أخدود بحري','سحب الصفيحة','محيط','اللب داخلي','اللب خارجي','الستار','ظهر المحيط','الدفع عند ظهر المحيط'];
+const mk=[[180,28,'ظهر المحيط'],[215,52,'الدفع عند ظهر المحيط'],[30,140,'قارة'],[330,140,'قارة'],[62,88,'أخدود بحري'],[298,88,'أخدود بحري'],[95,125,'سحب الصفيحة'],[265,125,'سحب الصفيحة'],[110,40,'محيط'],[180,78,'الستار'],[180,128,'اللب خارجي'],[180,175,'اللب داخلي']];
+const Q=[
+{h:'س1: اكتب المصطلح العلمي المناسب للعبارات التالية (من المربع المرفق أدناه) :-',o:bx,pre:'box',i:[
+['عملية غطس صفيحة أرضية تحت صفيحة أرضية أخرى.','الطرح'],
+['هو خط وهمي على الخريطة يصل بين نقاط لها العمر نفسه.','تساوي العمر'],
+['قارة قديمة كانت تضم جميع القارات الحالية، وبدأت في التفكك قبل 200 مليون سنة','بانجيا'],
+['فرضية للعالم فاجنر تنص على أن قارات الأرض كانت متحدة معا في قارة واحدة تسمى بانجيا.','الانجراف القاري'],
+['تغير قطبية المجال المغناطيسي للأرض من مغناطيسية عادية إلى مغناطيسية مقلوبة.','الانقلاب المغناطيسي'],
+['عملية تكتونية مرتبطة مع تيارات الحمل في ستار الأرض، حيث يسحب طرف الغلاف الصخري إلى نطاق الطرح بفعل وزن الصفيحة الغاطسة.','سحب الصفيحة'],
+['جهاز للكشف عن التغيرات الحقيقية التي تحدث في صخور قاع المحيط في مجالاتها المغناطيسية واتجاهها.','جهاز قياس المغناطيسية'],
+['عملية تكتونية مرتبطة مع تيارات الحمل في ستار الأرض، وتحدث عندما يؤثر وزن ظهر المحيط المرتفع في الصفيحة المحيطية فيدفعها نحو نطاق الطرح.','الدفع'],
+['سجل مغناطيسي للأرض موثق في الصخور باستعمال بيانات جمعت من معادن حاملة للحديد فيها؛ إذ تسجل هذه المعادن اتجاه المجال المغناطيسي للأرض وقت تشكلها.','المغناطيسية القديمة'],
+['قطعة ضخمة من قشرة الأرض وأعلى الستار تغطي سطح الأرض، وتنطبق الصفائح معا عند حوافها.','الصفيحة الأرضية']]},
+{h:'س2: استخدم الشكل للإجابة على السؤالين التاليين.',pre:'الشكل: صفيحة قارية — الستار — صفيحة محيطية قديمة',i:[
+['أ) ما نوع حدود الصفائح في الشكل المقابل؟','حدود قارية – قارية',['ظهر المحيط','حدود قارية – قارية','حدود تحويلية','حدود قارية – محيطية']],
+['ب) ما المعلم الجيولوجي الذي يتكون على طول هذا النوع من حدود الصفائح؟','جبال مطوية',['جبال مطوية','أقواس الجزر','أخاديد بحرية','نطاقات الطرح']]]},
+{h:'س3: ضع دائرة حول الإجابة الصحيحة من بين الخيارات التالية :-',i:[
+['بدأت قارة بانجيا (القارة الأم أو الأصل) في الانقسام إلى القارات الحالية قبل','200 مليون سنة',['200 سنة','200 ألف سنة','200 مليون سنة','200 مليار سنة']],
+['أول من اقترح فكرة تغير المعالم الرئيسة للأرض هم','رسامو الخرائط',['رسامو الخرائط','علماء الفلك','علماء الكيمياء','الفلاسفة']],
+['أول من اقترح فكرة حركة القارات هو العالم','فاجنر',['كبلر','فاجنر','نيوتن','أرسطو']],
+['أطول سلسلة جبلية على كوكب الأرض إذ يصل طولها إلى 80000 km','ظهر المحيط',['الألب','الهملايا','طويق','ظهر المحيط']],
+['أي مما يأتي ليست من أقسام الأرض؟','الغلاف الجوي',['اللب','الستار','القشرة الأرضية','الغلاف الجوي']],
+['أي مما يأتي ليس من أنواع حدود الصفائح الأرضية؟','الحدود العمودية',['الحدود المتقاربة','الحدود المتباعدة','الحدود الجانبية','الحدود العمودية']],
+['نتجت جبال الهملايا عن ارتفاع الصخور عند منطقة التصادم بين الصفائح ونوع هذه الحدود هي حدود','متقاربة (قاري – قاري)',['متقاربة (قاري – قاري)','متقاربة (محيطي – قاري)','متقاربة (محيطي – محيطي)','جانبي']]]},
+{h:'س4: ضع علامة صح أو خطأ أمام العبارات التالية',o:TF,i:[
+['وجد فاجنر أن حافتي المحيط الأطلسي في قارة أفريقيا تشابه الصخور على قارة أمريكا الشمالية.','خطأ'],
+['من أدلة فانجر أن القارات كانت متصلة أحفورة الميزوسورس (نوع من أنواع الزواحف) يعيش في المياه العذبة.','صح'],
+['من أدلة فانجر أن القارات كانت متصلة توضعات الفحم الحجري والترسبات الجليدية.','صح'],
+['أظهر التقدم العلمي أن فكرت العلماء حول ان سطح قيعان المحيطات مستوي هي فكرة صحيحة.','خطأ'],
+['يستخدم لدراسة قيعان المحيطات جهاز قياس المغناطيسية وجهاز السونار.','صح'],
+['تزداد أعمار صخور القشور المحيطية كلما ابتعدنا عن القارات نحو ظهر المحيط.','خطأ'],
+['يقل سمك رواسب قاع المحيط عن سمك نظيراتها القارية.','صح'],
+['يتكون لب الأرض من جزأين: لب داخلي في الحالة السائلة (منصهر) ولب خارجي في الحالة الصلبة.','خطأ'],
+['اللب الداخلي هو المسؤول عن المغناطيسية الأرضية.','خطأ'],
+['تتحرك الصفائح الأرضية حركة سريعة جدا.','خطأ'],
+['تتكون معظم القشرة المحيطية من الجرانيت وتتكون معظم القشرة القارية من البازلت.','خطأ']]},
+{h:'س5: علل لما يأتي :-',txt:1,i:[
+['لم تقبل فرضية الانجراف القاري لفاجنر في المجتمع العلمي في حينها.','لأنها لم تفسر كيفية حركة القارات، وما يسبب حركتها.']]},
+{h:'س6: صل العمود ( أ ) بما يناسبه من العمود ( ب ) فيما يأتي :-',pre:'اختر المصطلح من العمود (أ) المناسب لكل وصف في العمود (ب)',o:tm,i:[
+['مناطق تتحرك عندها صفيحتان أرضيتان إحداهما تجاه الأخرى، ويصاحب ذلك تكون أخاديد بحرية وأقواس جزر بركانية، وجبال مطوية.','الحدود المتقاربة'],
+['مناطق تتحرك عندها صفيحتان أرضيتان متباعدتين ويصاحب ذلك نشاط بركاني وزلازل وتدفق حراري مرتفع، ويحدث هذا غالبا في قاع المحيط.','الحدود المتباعدة'],
+['مناطق تتحرك عندها صفيحتان أرضيتان أفقيا إحداهما بمحاذاة الأخرى، وتتميز بوجود صدوع طويلة وزلازل ضحلة.','الحدود التحويلية'],
+['فرضية حول تشكيل قشرة محيطية جديدة عند ظهر المحيطات واستهلاكها عند الأخاديد البحرية في أعماق البحار، وتحدث في دورة مستمرة من اندفاع الصهارة والتوسع.','توسع قاع المحيط'],
+['سلسلة جبلية تحت سطح الماء تمتد في جميع قيعان المحيطات، ويبلغ طولها أكثر من 80000 km ، وتحتوي على أحدث البراكين الخامدة.','ظهر المحيط'],
+['منخفض طويل وضيق يتكون عندما تبدأ قشرة قارية في الانفصال عن حدود متباعدة.','حفرة الانهدام'],
+['انخفاض كبير شديد الانحدار في قاع المحيط، يتكون بسبب طرح صفيحة محيطية أسفل صفيحة أخرى.','أخدود بحري']]}
+];
+const S={};let done=false;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(){
+let s='<svg viewBox="0 0 360 215" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="190" r="170" fill="#9aa0a6"/><circle cx="180" cy="190" r="160" fill="#e8742a"/><circle cx="180" cy="190" r="100" fill="#f5b83d"/><circle cx="180" cy="190" r="50" fill="#fbe27a"/><path d="M8 165 A172 172 0 0 1 34 118 L52 135 A150 150 0 0 0 30 170Z" fill="#4f9a4a"/><path d="M352 165 A172 172 0 0 0 326 118 L308 135 A150 150 0 0 1 330 170Z" fill="#4f9a4a"/>';
+mk.forEach((m,j)=>{s+=`<circle cx="${m[0]}" cy="${m[1]}" r="10" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><text class="mk" x="${m[0]}" y="${m[1]+4}">${j+1}</text>`});
+return s+'</svg>'}
+function render(){
+let h='',tot=0,ok=0;
+Q.forEach((g,qi)=>{
+h+=`<section class="q"><h2>${g.h}</h2>`;
+if(g.pre==='box')h+='<div class="box">'+bx.map(x=>`<span>${x}</span>`).join('')+'</div>';
+else if(g.pre==='svg')h+=svg();
+else if(g.pre)h+=`<p class="sub">${g.pre}</p>`;
+g.i.forEach((it,ii)=>{
+const k=qi+'-'+ii,o=it[2]||g.o,v=S[k]||'',a=it[1];
+let c;
+if(g.txt)c=`<textarea data-k="${k}" placeholder="اكتب إجابتك هنا" ${done?'disabled':''}>${esc(v)}</textarea>`;
+else if(o.length<=4)c='<div class="cs">'+o.map(x=>`<button class="c${v===x?' on':''}" data-k="${k}" data-v="${x}" ${done?'disabled':''}>${x}</button>`).join('')+'</div>';
+else c=`<select data-k="${k}" ${done?'disabled':''}><option value="">اختر…</option>${o.map(x=>`<option${v===x?' selected':''}>${x}</option>`).join('')}</select>`;
+let cl='',fb='';
+if(done){
+if(g.txt)fb=`<div class="ans">الإجابة النموذجية: ${a}</div>`;
+else{tot++;if(v===a){ok++;cl=' ok';fb='<div class="fb">✓ إجابة صحيحة</div>'}else{cl=' bad';fb=`<div class="fb">✗ ${v?'إجابة خاطئة':'لم تجب'} — الصحيح: ${a}</div>`}}}
+h+=`<div class="it${cl}"><p class="t"><span class="n">${g.txt||g.svg?'':ii+1+'.'}</span>${it[0]}</p>${c}${fb}</div>`});
+h+='</section>'});
+document.getElementById('qs').innerHTML=h;
+return [ok,tot]}
+function grade(){
+done=true;const [ok,tot]=render();const p=Math.round(ok/tot*100);
+const m=p>=90?'ممتاز! 🌟':p>=75?'جيد جدا 👏':p>=50?'جيد، راجع الأخطاء 📖':'تحتاج مراجعة للدرس 💪';
+const r=document.getElementById('res');
+r.style.display='block';
+r.innerHTML=`<div class="big">${ok} / ${tot}</div><p><b>${p}%</b> — ${m}</p><p class="sub">سؤال التعليل (س5) غير محسوب، قارن إجابتك بالنموذجية.</p><button class="go s" id="shr">شارك نتيجتي</button><button class="go s" id="rst">إعادة الاختبار</button>`;
+document.getElementById('sub').style.display='none';
+document.getElementById('rst').onclick=()=>{done=false;for(const k in S)delete S[k];r.style.display='none';document.getElementById('sub').style.display='block';render();scrollTo(0,0)};
+document.getElementById('shr').onclick=async()=>{const t=`جبت ${ok} من ${tot} في اختبار الصفائح الأرضية وآثارها (${p}%)`;try{if(navigator.share){await navigator.share({text:t});return}}catch(e){}try{await navigator.clipboard.writeText(t);document.getElementById('shr').textContent='تم نسخ النتيجة ✓'}catch(e){}};
+scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('.c');if(b&&!done){S[b.dataset.k]=b.dataset.v;render()}});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&!done)S[e.target.dataset.k]=e.target.value});
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'&&!done)S[e.target.dataset.k]=e.target.value});
+document.getElementById('sub').onclick=grade;
+render();
+</script>
+</body>
+</html>
